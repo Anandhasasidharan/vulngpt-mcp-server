@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  vulngpt:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - VULNGPT_API_KEY=${VULNGPT_API_KEY:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+    restart: unless-stopped
